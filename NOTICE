@@ -1,0 +1,2 @@
+VisionPort Gesture Recognizer
+Inspired by Google AI Edge MediaPipe samples web (https://github.com/google-ai-edge/mediapipe-samples-web), Copyright 2026 The MediaPipe Authors, Apache License 2.0. This standalone interface and integration are modified/independently implemented. MediaPipe libraries and downloaded models are subject to upstream terms.

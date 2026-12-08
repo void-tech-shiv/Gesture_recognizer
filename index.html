@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VisionPort | Gesture Recognizer</title></head>
+<body><header><div><small>VISIONPORT / COMPUTER VISION LAB</small><h1>Gesture Recognizer</h1></div><span id="status" role="status">Loading engine…</span></header>
+<main class="layout">
+<aside class="panel"><h2>Detection settings</h2>
+<label>Compute delegate<select id="delegate"><option>GPU</option><option>CPU</option></select></label>
+<label>Maximum hands <output id="handsVal">2</output><input id="hands" type="range" min="1" max="10" value="2"></label>
+<label>Hand detection <output id="detectionVal">0.5</output><input id="detection" type="range" min="0" max="1" step="0.05" value=".5"></label>
+<label>Hand presence <output id="presenceVal">0.5</output><input id="presence" type="range" min="0" max="1" step="0.05" value=".5"></label>
+<label>Tracking confidence <output id="trackingVal">0.5</output><input id="tracking" type="range" min="0" max="1" step="0.05" value=".5"></label>
+<label>Gesture confidence <output id="confidenceVal">0.5</output><input id="confidence" type="range" min="0" max="1" step="0.05" value=".5"></label>
+<label class="check"><input type="checkbox" id="objects"> Optional object detection</label>
+<label class="check"><input type="checkbox" id="skeleton" checked> Hand skeleton</label>
+<label class="check"><input type="checkbox" id="boxes" checked> Bounding boxes</label>
+<label>Custom gesture model (.task)<input id="model" type="file" accept=".task"></label>
+<button id="apply">Apply settings / reload</button>
+<p class="muted">Default model recognizes seven gestures. Unknown hand poses are reported separately.</p></aside>
+<section class="panel stage"><div class="toolbar"><h2>Live workspace</h2><button id="camera" disabled>Enable webcam</button><label class="fileButton">Upload image<input id="image" type="file" accept="image/*" disabled></label></div>
+<div id="viewport"><video id="video" autoplay muted playsinline hidden></video><img id="photo" alt="Uploaded analysis image" hidden><canvas id="overlay"></canvas><p id="placeholder">Enable your webcam or upload an image.</p></div>
+<div class="metrics"><div><small>Active delegate</small><strong id="active">—</strong></div><div><small>Processed FPS</small><strong id="fps">—</strong></div><div><small>Inference</small><strong id="latency">—</strong></div><div><small>Hands / objects</small><strong id="count">—</strong></div></div>
+<h3>Inference history (ms)</h3><canvas id="chart" width="600" height="100" aria-label="Inference history"></canvas>
+<p id="error" role="alert"></p></section>
+<aside class="panel"><h2>Detection results</h2><div id="results" aria-live="off">No results</div><button id="export" disabled>Export result JSON</button><hr><h2>Local GPU telemetry</h2><p class="muted">Whole-device NVIDIA metrics, not tab-specific.</p><div id="gpu">Checking local service…</div></aside>
+</main><footer>MediaPipe Tasks Vision · Local inference · <a href="https://github.com/google-ai-edge/mediapipe-samples-web">Google AI Edge source</a></footer><script type="module" src="/src/main.js"></script></body></html>
